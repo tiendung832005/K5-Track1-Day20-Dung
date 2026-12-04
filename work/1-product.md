@@ -4,25 +4,29 @@
 
 | Bước bạn làm | File và sự kiện | Cột quan trọng | Dấu vết này nói được gì, không nói được gì |
 |---|---|---|---|
-| | | | |
+| Xem video bài giảng, dừng lại đọc câu hỏi / lời bạn học AI / lời Snoop | `04_video_events.csv` (`video_opened`, `video_segments_flushed`, `video_seeked`, `video_ended`); `06_ai_classmate_messages.csv` (khi lời bạn học AI hiện ra) | `cac_doan_da_xem`, `ly_do_ghi` (`pause`, `hidden`, `unmount`, `ended`), `so_lan_dung`, `so_lan_chuyen_tab`, `toc_do_phat` | Nói được các đoạn thời gian trình phát đã chạy, số lần dừng/chuyển tab/tua và mốc hiện lời bạn học AI; **không** nói được người học có thực sự đọc kỹ hay chuyển tab đi làm việc khác. |
+| Hỏi trợ giảng Snoop về context window để tránh lãng phí token | `05_tutor_chat.csv` (cần đối chiếu thực tế với data; trong `data-dictionary.md` là log tin gửi AI và câu AI trả lời) | `ma_tin`, `kenh`, `kieu`, `agent_duoc_goi`, `agent_tra_loi`, `cau_hoc_vien_viet`, `cau_ai_tra_loi`, `vi_tri_trong_video_giay` | Nói được nội dung câu hỏi, thời điểm hỏi, mốc video liên quan (`Phần 1 · 02:01`–`02:50` trên giao diện) và câu trả lời của Snoop; **không** ghi nhận việc người học hiểu thấu bản chất sau khi đọc. |
+| Trả lời bạn học AI / gọi `@tên` khi thảo luận | `05_tutor_chat.csv` (`reply`, `mention`) và `06_ai_classmate_messages.csv` (`loi_ai_ma`, `agent`) | `dang_tra_loi_loi_ai_ma`, `loi_ai_dang_duoc_tra_loi`, `agent_duoc_goi`, `agent_tra_loi` | Nói được người học có phản hồi lại một lượt trao đổi của bạn học AI hay không và gọi tên agent nào; **không** cho biết chất lượng tư duy phía sau câu trả lời. |
+| Tự suy nghĩ lại trong đầu, đối chiếu khái niệm | Không có sự kiện riêng trong log hệ thống | — | **Không để lại dấu vết** trực tiếp nào trong data; quá trình suy ngẫm nội tâm chỉ có thể suy gián tiếp qua các hành vi tiếp theo (như đặt câu hỏi sâu hơn, tua xem lại đoạn giảng, hoặc viết lại ý). |
+| Viết lại ý chính trong Sổ hiểu bài (*Cửa sổ ngữ cảnh và context engineering*), đọc nhận xét của Snoop và để bản nháp mới | `07_notebook_entries.csv` và `08_notebook_events.csv` (`so_hieu_bai_opened`, `so_hieu_bai_reviewed`, `so_hieu_bai_nghe_lai`, `so_hieu_bai_closed`) | `module`, `y_chinh`, `che_do`, `hoc_vien_viet`, `snoop_nhan_xet`, `so_lan_nho_nhan_xet`, `so_giay` | Nói được người học đã diễn đạt lại ý chính, nhận đánh giá (`Hiểu tốt`) cùng gợi ý bổ sung từ Snoop, số lần nhờ nhận xét và có nghe lại đoạn giảng hay không; **không** tự động phản ánh bản nháp mới đang lưu nháp hay người học đã bấm đánh giá mức độ hữu ích của nhận xét (`Có / Một chút / Không`) hay chưa. |
 
 **Câu hỏi Snoop và câu trả lời** (ảnh chụp): ![](./img/snoop-1.png)
 
-Câu trả lời đó có giúp bạn hiểu không, vì sao:
+Câu trả lời đó có giúp bạn hiểu không, vì sao: Nhìn chung, câu trả lời của Trợ giảng Snoop bám sát bài giảng và trả lời đúng trọng tâm câu hỏi của bạn, nhưng vẫn có vài chỗ diễn đạt hơi "cụt" và thiếu tính giải thích bản chất cho người mới học.
 
 ## Core Action Card (Bước 2)
 
-**Core job của người học:**
+**Core job của người học:** Nắm được ý chính, khái niệm cốt lõi và chỗ còn lấn cấn của bài học trước buổi lớp để vào lớp theo kịp thảo luận và làm bài tập mà không bị ngợp.
 
 | | Core action (ai · làm gì · với cái gì · thế nào là xong) | Core value event | Vì sao không phải chỉ là thao tác |
 |---|---|---|---|
-| Cả Preclass | | | |
-| Xem video | | | |
-| Trợ giảng AI | | | |
-| Sổ hiểu bài | | | |
+| Cả Preclass | Người học · chủ động tiếp thu, kiểm tra và diễn đạt lại kiến thức trọng tâm · của bài học trước buổi lớp · khi hoàn thành phần xem/hỏi/ghi ý cốt lõi của bài | Người học nắm được ý chính và tự giải thích/trả lời đúng câu hỏi liên quan tới bài học trước giờ lên lớp | Mở app, bấm video hay gửi tin cho AI chỉ là bước mở đầu; nếu lướt qua rồi quên thì chưa tạo ra sự chuẩn bị thực chất cho buổi lớp. |
+| Xem video | Người học · theo dõi và xử lý nội dung giảng · của từng video bài học · khi xem qua phần lớn thời lượng thực (không bỏ qua đoạn trọng tâm) và trả lời câu hỏi chèn giữa video | Người học đi qua các đoạn kiến thức cốt lõi của bài và phản hồi được câu hỏi kiểm tra giữa video | Chỉ bấm `video_opened` hoặc để video chạy nền rồi rời đi không đồng nghĩa với việc đã tiếp thu nội dung bài giảng. |
+| Trợ giảng AI | Người học · đặt câu hỏi hoặc phản hồi trao đổi với Snoop / bạn học AI · về chỗ chưa rõ trong bài · khi nhận được lời giải đáp và có bước tiếp nối (hỏi sâu hơn, sửa cách hiểu, hoặc áp dụng sang câu hỏi/bài tập) | Người học giải tỏa được điểm vướng mắc cụ thể và hiểu đúng khái niệm sau lượt hỏi đáp | AI trả lời xong chỉ là sinh ra output; nếu người học đọc lướt rồi bỏ qua mà không hiểu bản chất thì lượt hỏi đáp chưa "xong việc". |
+| Sổ hiểu bài | Người học · tự diễn đạt lại ý chính bằng lời mình và chỉnh sửa theo góp ý · của Snoop · khi hoàn tất ít nhất một bản viết có ý nghĩa và rà lại phần còn thiếu | Người học tóm tắt đúng ý cốt lõi của bài bằng ngôn ngữ của mình và nhận diện được chỗ hiểu lệch/còn thiếu | Mở tab sổ, để bản nháp chưa gửi hoặc chỉ bấm nhờ nhận xét chưa đủ; giá trị nằm ở việc tự diễn đạt đúng ý và tiếp thu phần gợi ý còn thiếu. |
 
 ## Kết luận nhịp (Bước 3)
 
-> Với người học Preclass, core action … thường xảy ra …, vì …. Vì vậy nhịp đo hợp là …, không phải ….
+> Với người học Preclass, core action chuẩn bị bài trước buổi học thường xảy ra theo từng đợt/phiên học gắn với tiến độ bài và lịch học, vì hành vi học theo module/ngày học có xu hướng dồn vào các ngày cao điểm và khung giờ học tập hơn là trải đều bằng nhau mỗi ngày. Vì vậy nhịp đo hợp là theo tuần/buổi hoặc chặng học (`ngay_hoc` / tuần học), không phải chỉ nhìn DAU theo từng ngày lẻ.
 
-**Quan sát từ `02_app_sessions.csv`:**
+**Quan sát từ `02_app_sessions.csv`:** Trong `02_app_sessions.csv` (5.560 dòng từ 25/09/2026 đến 30/11/2026 trên 611 người học có log session), hoạt động tập trung mạnh theo từng đợt và ngày/giờ cao điểm thay vì rải đều: riêng 2 ngày `2026-11-09` (553 sự kiện, 239 `session_started`, 177 người học) và `2026-11-10` (458 sự kiện, 223 `session_started`, 181 người học) đã chiếm tỷ trọng lớn, và các ngày trong tuần (đặc biệt Thứ Hai 1.175 sự kiện, Thứ Sáu 988 sự kiện) cao hơn hẳn cuối tuần (Thứ Bảy 427 sự kiện). Về khung giờ, lưu lượng tăng vọt vào buổi sáng (đỉnh giờ 9h: 956 sự kiện, 328 người học) và có các nhịp buổi chiều/tối muộn (14h: 533 sự kiện; 16h–17h: 349 và 346 sự kiện; 22h: 346 sự kiện). Đối chiếu với `04_video_events.csv`, các nội dung của cùng một `ngay_hoc` cũng không bị nhốt gọn trong một ngày mà trải qua nhiều ngày lịch khác nhau (ví dụ `ngay_hoc = 1` xuất hiện nhiều nhất vào `2026-11-09` với 164 người học, `2026-11-10` với 132 người học, nhưng vẫn tiếp tục có người xem vào `2026-11-12` và `2026-11-27`). Điều này khớp với nhận định rằng nhịp học đi theo đợt/chặng bài hơn là nhịp DAU cứng nhắc từng ngày.
